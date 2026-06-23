@@ -144,7 +144,7 @@ jobs:
         run: |
           case "${{ inputs.os }}" in
             linux-x86_64)
-              DOWN_CMD="./bin/spc-alpine-docker download"
+              DOWN_CMD="./bin/spc-alpine-docker download && ./bin/spc-alpine-docker install-pkg upx"
               BUILD_CMD="./bin/spc-alpine-docker build"
               RUNS_ON="ubuntu-latest"
               ;;
@@ -183,7 +183,7 @@ jobs:
             ALL_EXTS="$ALL_EXTS,$SHARED_EXTS"
           fi
           DOWN_CMD="$DOWN_CMD --with-php=${{ inputs.php-version }} --for-extensions=$ALL_EXTS --ignore-cache-sources=php-src"
-          BUILD_CMD="$BUILD_CMD $STATIC_EXTS"
+          BUILD_CMD="$BUILD_CMD $STATIC_EXTS  --with-upx-pack"
           if [ -n "$SHARED_EXTS" ]; then
             BUILD_CMD="$BUILD_CMD --build-shared=$SHARED_EXTS"
           fi
